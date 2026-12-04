@@ -1,0 +1,7 @@
+1. Global .gitignore file:
+Create this file in the project home directory 
+
+- Configure the global .gitignore file so that it 
+will ignore all files you don't want to push to a github repo.
+-- For this run the following command in terminal
+

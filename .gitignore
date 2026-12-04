@@ -1,0 +1,20 @@
+# ignore java compiled class files
+*.class
+
+# Ignore Java Build files
+*.jar
+
+# Ignore Java Build directories
+bin/
+build/
+out/
+
+#Igonre IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+#ignore log files
+*.log
