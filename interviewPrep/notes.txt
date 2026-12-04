@@ -1,7 +1,11 @@
-1. Global .gitignore file:
-Create this file in the project home directory 
+1. Heading format in Markdown file:
+# — Project title (use once).
+## — Main sections.
+### — Subsections.
+#### — Smaller subsections.
 
-- Configure the global .gitignore file so that it 
-will ignore all files you don't want to push to a github repo.
--- For this run the following command in terminal
+2. Use <br> tag to go to a new line in Markdown file
 
+3. Space and taps in Markdown file
+For a single space: &nbsp; 
+For tab space: &emsp;

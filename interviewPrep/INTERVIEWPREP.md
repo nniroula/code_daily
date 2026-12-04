@@ -1,9 +1,9 @@
 # &nbsp; &emsp; Java Interview Preparation series 
 
 
-## 01: Strings in Java 
+## 1. Strings in Java 
 
-### 1a: String Literal vs String Object vs String Immutability
+### 1.a. String Literal vs String Object vs String Immutability
 <pre>
 Double equals(==) checks if two variables point to the same object in memory. <br>
 equals() checks if two obejcts have the same content. <br>
