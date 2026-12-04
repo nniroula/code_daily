@@ -41,6 +41,7 @@ class StringCamparison{
     }
 }
 
+//Q 3
 //Exception handling
 class ExceptionHandling{
     public void handleException() {
@@ -56,6 +57,7 @@ class ExceptionHandling{
     }
 } 
 
+//Q 4
 // find a second largest number in an array
 class SecondLargestNumber {
     public void findSecondLargest(int[] arr) {
@@ -84,6 +86,43 @@ class SecondLargestNumber {
     }
 } 
 
+//Q 5
+/*
+You are given a list of prices. First price does not change. For subsequent prices
+discount is minimum of the previous prices.
+Return sum of all those prices after discount. If the price is less than the discount, then the price will be 0.
+ */
+class PriceAfterDiscount {
+    public int getSum(int[] arr){  // [3, 5, 2, 8] // ans = 3 + (5-3) + (2-2) + (8-0) = 3 + 2 + 0 + 8 = 13
+        int sum = arr[0];
+        int lowestPrice = arr[0];
+        int discountedPrice = arr[0];
+
+        for(int i = 1; i < arr.length; i++){
+            //update the lowest lowestPrice
+            if(arr[i] < lowestPrice){
+                lowestPrice = arr[i];
+            }
+            //calculated discounted price
+            discountedPrice = arr[i] - lowestPrice;
+
+            //update the lowestPrice
+            if(discountedPrice < 0){
+                lowestPrice = 0;
+            }
+            else if(discountedPrice < lowestPrice){
+                lowestPrice = discountedPrice;
+            }
+            else{
+                lowestPrice = discountedPrice;
+            }
+            //calculate the sum
+            sum += lowestPrice;
+        }
+        return sum;
+    }
+}
+
 
 public class FDMGroup {
     public static void main(String[] args) {
@@ -106,6 +145,14 @@ public class FDMGroup {
         sln.findSecondLargest(arr1);
         sln.findSecondLargest(arr2);
         sln.findSecondLargest(arr3);
+
+        System.out.println("-----Price After Discount-----");
+        PriceAfterDiscount pad = new PriceAfterDiscount();
+        int[] prices1 = {3, 5, 2, 8}; 
+        int[] prices2 = {3, 5, 1}; // 1 is less than the discount 2. So, 1 is converted to 0
+
+        System.out.println("Sum of prices after discount: " + pad.getSum(prices1));
+        System.out.println("Sum of prices after discount: " + pad.getSum(prices2));
     }
 }
  
