@@ -2,6 +2,11 @@
 /*
 What will be the output of the following code snippet?
  */
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 class Animal{
     void sound(){
         System.out.println("Animal sound"); 
@@ -123,6 +128,83 @@ class PriceAfterDiscount {
     }
 }
 
+// Given a list of prices.Find the sum.
+// Example [4, 9,2, 3] -> ans is 10(4+5+0+1)
+// given input was 4 4 9 2 3 where first 4 us n from 1 upto n.
+class SumAfterDiscount{
+    public static int getSumAfterDiscount(List<Integer> prices){
+        int sum = 0;
+        //discount
+        //lowestPrice
+        //update lowestPrice using discount: 
+        //      If currentValue < discount, lowest = currentValue
+        //      If currentValue > discount, lowest = discount
+        int discountedPrice = prices.get(0); //Lowest price becomes discount
+        int lowestPrice = prices.get(0);
+        sum = prices.get(0);
+        if(prices.size() == 0){
+            sum = 0;
+        }
+        for(int i = 1; i < prices.size(); i++){ // OR start at 2 if first is n value
+            int currentPrice = prices.get(i);
+            //if current value is less than the lowest, update the lowest price
+            if(currentPrice < lowestPrice){
+                lowestPrice = currentPrice;
+            }
+
+            discountedPrice = currentPrice - lowestPrice;
+            sum += discountedPrice;
+        }
+        return sum;
+    }
+
+    //get sum when first value is n value
+    public static int getSumIfFirstValueIsSize(List<Integer> prices){
+        int sum = prices.get(1);
+        int n = prices.get(0);
+        int lowestPrice = Integer.MAX_VALUE;
+        int discountedPrice = Integer.MIN_VALUE;
+
+        for(int i = 1; i <= n; i++){ // [4, 4, 9, 2, 3]
+            //if currentPrice < lowest price, update lowestPrice
+            //calculted discounted price
+            //calc sum
+            int currentPrice = prices.get(i);
+            if(currentPrice < lowestPrice){
+                lowestPrice = currentPrice;
+            }
+            discountedPrice = currentPrice - lowestPrice;
+            sum += discountedPrice;
+        }
+
+        return sum;
+    }
+}
+
+//Best time to buy and sell stock [7, 1, 5, 3, 6, 4] maxProfit = 5(6 - 1)
+class BuyAndSellStock{
+    public static int getMaxProfit(int[] arr){
+        int maxProfit = 0;
+        int buyPrice = arr[0]; //left pointer
+        //start for loop at index 1
+        for(int i = 1; i < arr.length; i++){
+            int currentPrice = arr[i]; //right pointer
+            int currentProfit = currentPrice - buyPrice;
+            //update the max profit
+            if(currentProfit > maxProfit){
+                maxProfit = currentProfit;
+            }
+
+            //update the buy price
+            if(currentPrice < buyPrice){
+                buyPrice = currentPrice;
+            }
+        }
+
+        return maxProfit;
+    }
+}
+
 
 public class FDMGroup {
     public static void main(String[] args) {
@@ -153,6 +235,28 @@ public class FDMGroup {
 
         System.out.println("Sum of prices after discount: " + pad.getSum(prices1));
         System.out.println("Sum of prices after discount: " + pad.getSum(prices2));
+
+
+        System.out.println("-----Sum after discount ----");
+        List<Integer> list1 = new ArrayList<>();
+        list1.add(4);
+        list1.add(9);
+        list1.add(2);
+        list1.add(3);
+        int sum1 = SumAfterDiscount.getSumAfterDiscount(list1);
+        System.out.println(sum1);
+
+        List<Integer> list2 = Arrays.asList(4,4,9,2,3);
+
+        int sum2 = SumAfterDiscount.getSumIfFirstValueIsSize(list2);
+        System.out.println(sum2);
+
+        System.out.println("-------Buy and Sell Stock-----------");
+        //[7, 1, 5, 3, 6, 4]
+        int[] stockArr1 = {7, 1, 5, 3, 6, 4};
+        int maxProfit = BuyAndSellStock.getMaxProfit(stockArr1);
+        System.out.println("Max Profit: " + maxProfit);
+
     }
 }
  
